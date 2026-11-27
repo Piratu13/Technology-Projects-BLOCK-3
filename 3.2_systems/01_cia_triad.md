@@ -27,9 +27,19 @@ Understand the **Confidentiality, Integrity and Availability (CIA)** principles 
     ls -l secrets.txt
     ```
 
+    <img width="597" height="184" alt="image" src="https://github.com/user-attachments/assets/dbfb1fd6-9763-4892-be70-e5bd507fbe6e" />
+
+
 **Questions**
 - Who can read this file?
+
+The owner can read and write the file. Other ordinary users have
+no permissions on it. Root can access it using administrative privileges.
+
 - How does file permission protect confidentiality?
+
+Setting permissions to 600 restricts access to the owner, helping
+prevent other ordinary users from reading confidential information.
 
 ## Part 2 – Integrity
 
@@ -37,7 +47,10 @@ Understand the **Confidentiality, Integrity and Availability (CIA)** principles 
     ```bash
     sha256sum secrets.txt
     ```
-    _What does "hash" do?
+    What does "hash" do?
+
+A hash function calculates a fixed-length value from a file's contents.
+We can compare hashes to check whether the contents have changed.
 
 1. Save the output.
 
@@ -48,11 +61,19 @@ Understand the **Confidentiality, Integrity and Availability (CIA)** principles 
 
 1. Run the hash again.
 
+<img width="807" height="164" alt="image" src="https://github.com/user-attachments/assets/b3002b3c-989a-4c62-a150-b870e4ae5393" />
+
+
 
 ** Questions**
 - Did the hash change?
+
+Yes. After I edited and saved secrets.txt, its SHA-256 hash changed.
+
 - Why do security systems use hashing?
 
+Security systems compare a file's current hash with a trusted reference
+hash to detect changes, such as accidental corruption or tampering.
 
 # Part 3 – Availability
 
@@ -65,10 +86,20 @@ Understand the **Confidentiality, Integrity and Availability (CIA)** principles 
     ```bash
     top
     ```
+<img width="898" height="689" alt="image" src="https://github.com/user-attachments/assets/3bcc2067-23d1-473d-bce0-3fa1c226942c" />
 
 **Questions**
 - Why is system uptime important?
+
+Uptime shows how long the system has been running since it started.
+It helps monitor continuity and investigate restarts. Individual
+services also need checking because they can fail while the system
+continues running.
+
 - What happens if a system is unavailable?
+
+Users may be unable to access files, applications, or services.
+This can interrupt work and delay tasks until access is restored.
 
 ## Deliverables
 Include:
